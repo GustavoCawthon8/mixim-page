@@ -1,0 +1,53 @@
+@import "../../styles/Variables.scss";
+
+/*Scss do FormPost.jsx - inicio*/
+@mixin formCOntrolIputAndTextarea{
+    padding: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+
+            &:focus{
+                border-color: rgba(255, 255, 255, 0.5);
+                outline: none;
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+}
+.containerForm{
+    form{
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 2rem;
+
+        button{
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: $background-red;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+    }
+
+    .formControl{
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        input{
+            @include formCOntrolIputAndTextarea;
+        }
+
+        textarea{
+            @include formCOntrolIputAndTextarea;
+            resize: none;
+            height: 10rem;
+        }
+    }
+}
+/*Scss do FormPost.jsx - fim*/
